@@ -1,0 +1,19 @@
+[package]
+name = "nav-runtime"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[dependencies]
+glam.workspace = true
+serde = { workspace = true, features = ["derive"] }
+bincode.workspace = true
+zstd.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+retopology = { path = "../retopology" }
+pathing = { path = "../pathing" }
+mmap-bridge = { path = "../mmap-bridge" }
+landmarks = { path = "../landmarks" }

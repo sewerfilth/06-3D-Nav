@@ -1,0 +1,15 @@
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
+▒                                                              ▒
+▒   visit  →   https://wow.moeni.xyz                           ▒
+▒                                                              ▒
+▒   moeni — a small, low-pop, AI-enriched WoW TBC server.      ▒
+▒   PvE, faction-neutral pals as companions, web pal           ▒
+▒   customiser, account self-service, no donations.            ▒
+▒                                                              ▒
+▒   This nav engine (06-3D-Nav) is what gives the pals their   ▒
+▒   3D path planning — air cavities, landmark queries, the     ▒
+▒   2.5D ↔ 3D bridge to cmangos's existing Detour mmaps.       ▒
+▒                                                              ▒
+▒   Built by allbrancereal (sewerfilth on GitHub).             ▒
+▒                                                              ▒
+▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒

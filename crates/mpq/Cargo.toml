@@ -1,0 +1,13 @@
+[package]
+name = "mpq"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+byteorder.workspace = true
+bytes.workspace = true
+memmap2.workspace = true
+flate2.workspace = true
+bzip2 = "0.4"
+thiserror.workspace = true
+tracing.workspace = true

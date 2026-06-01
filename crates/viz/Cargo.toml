@@ -1,0 +1,27 @@
+[package]
+name = "viz"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = ["export"]
+# `export`: OBJ + glTF writers. No GPU deps; works headless.
+export = []
+# `viewer`: embedded interactive viewer. Pulls in three-d / winit.
+# Off by default so headless builds (CI, build servers) don't pay
+# for windowing / GPU crates.
+viewer = ["three-d"]
+
+[dependencies]
+glam.workspace = true
+serde = { workspace = true, features = ["derive"] }
+serde_json = "1.0"
+thiserror.workspace = true
+tracing.workspace = true
+world-mesh = { path = "../world-mesh" }
+retopology = { path = "../retopology" }
+transitions = { path = "../transitions" }
+cavity = { path = "../cavity" }
+
+# Optional GPU viewer. Lightweight, cross-platform, easy to embed.
+three-d = { version = "0.18", optional = true }

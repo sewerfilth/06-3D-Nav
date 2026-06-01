@@ -1,0 +1,36 @@
+[package]
+name = "nav-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "nav"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+glam.workspace = true
+indicatif.workspace = true
+serde = { workspace = true, features = ["derive"] }
+serde_json = "1.0"
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+# `nav serve` HTTP backend
+axum = "0.7"
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.5", features = ["fs", "cors"] }
+
+mpq = { path = "../mpq" }
+wow-formats = { path = "../wow-formats" }
+world-mesh = { path = "../world-mesh" }
+cavity = { path = "../cavity" }
+sampling = { path = "../sampling" }
+transitions = { path = "../transitions" }
+retopology = { path = "../retopology" }
+pathing = { path = "../pathing" }
+nav-runtime = { path = "../nav-runtime" }
+landmarks = { path = "../landmarks" }
+mmap-bridge = { path = "../mmap-bridge" }
+viz = { path = "../viz" }

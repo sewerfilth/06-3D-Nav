@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>06-3D-Nav viewer</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0e1014; color: #ddd; font-family: system-ui, sans-serif; overflow: hidden; }
+    #ui {
+      position: fixed; top: 12px; left: 12px; z-index: 10;
+      background: rgba(15,18,24,0.92); border: 1px solid #2a2f38;
+      border-radius: 8px; padding: 12px 14px; min-width: 260px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    }
+    #ui h1 {
+      font-size: 13px; margin: 0 0 8px; color: #9be; letter-spacing: 0.5px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    #ui h1 .title { user-select: none; }
+    #ui #minimize {
+      background: #1a1f28; color: #9be; border: 1px solid #333; border-radius: 4px;
+      width: 22px; height: 22px; font-size: 14px; line-height: 1; padding: 0;
+      cursor: pointer;
+    }
+    #ui #minimize:hover { background: #232936; border-color: #5a6273; }
+    #ui.collapsed { min-width: 0; padding: 6px 8px; }
+    #ui.collapsed > :not(h1) { display: none; }
+    #ui.collapsed h1 { margin: 0; }
+    #ui label { display: block; font-size: 11px; color: #aab; margin: 8px 0 2px; }
+    #ui select { width: 100%; background: #1a1f28; color: #ddd; border: 1px solid #333; border-radius: 4px; padding: 6px 8px; }
+    #ui .btnRow { display: flex; gap: 6px; margin-top: 6px; }
+    #ui button {
+      flex: 1; background: #1a1f28; color: #ddd; border: 1px solid #3a3f48;
+      border-radius: 4px; padding: 8px 10px; font-size: 12px; cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+    #ui button:hover:not(:disabled) { background: #232936; border-color: #5a6273; }
+    #ui button.active { background: #3a2a4d; border-color: #9be; color: #fff; }
+    #ui button:disabled { opacity: 0.4; cursor: not-allowed; }
+    #ui .stage-line {
+      display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 12px;
+      border-bottom: 1px solid #1a1f28;
+    }
+    #ui .stage-line .badge {
+      display: inline-block; min-width: 14px; padding: 1px 5px; border-radius: 3px;
+      font-size: 10px; text-align: center; font-weight: 600;
+    }
+    #ui .stage-line .badge.pre  { background: #2a4a6e; color: #cef; }
+    #ui .stage-line .badge.post { background: #6e2a4a; color: #fce; }
+    #ui .layer {
+      display: flex; align-items: center; gap: 6px; font-size: 12px; padding: 2px 0;
+    }
+    #ui .layer input { accent-color: #9be; }
+    #ui .meta { margin-top: 10px; font-size: 11px; color: #678; line-height: 1.5; }
+    #status { margin-top: 8px; font-size: 11px; color: #6c8; min-height: 14px; }
+    .group-label { font-size: 10px; color: #888; text-transform: uppercase; letter-spacing: 1px; margin: 10px 0 4px; }
+    #stage { position: absolute; inset: 0; }
+  </style>
+</head>
+<body>
+<div id="ui">
+  <h1>
+    <span class="title">06-3D-Nav</span>
+    <button id="minimize" type="button" title="Minimize panel">–</button>
+  </h1>
+
+  <label for="mapSel">Map</label>
+  <select id="mapSel"></select>
+
+  <div class="btnRow">
+    <button id="btnParse" title="Load the raw terrain/WMO/M2 mesh extracted from MPQ">Parse map</button>
+    <button id="btnGenerate" title="Load the post-pipeline navmesh: cavity + samples + edges + super-nodes">Generate navmesh</button>
+  </div>
+
+  <div class="group-label">Stages loaded</div>
+  <div class="stage-line">
+    <span class="badge pre">PRE</span>
+    <span id="preStatus" style="flex:1; color:#789">—</span>
+    <input type="checkbox" id="preVisible" checked title="Show pre-generation mesh">
+  </div>
+  <div class="stage-line">
+    <span class="badge post">POST</span>
+    <span id="postStatus" style="flex:1; color:#789">—</span>
+    <input type="checkbox" id="postVisible" checked title="Show post-generation navmesh">
+  </div>
+
+  <div class="group-label">Layers (pre)</div>
+  <div class="layer"><input type="checkbox" id="L_terrain" checked> <span>Terrain</span></div>
+  <div class="layer"><input type="checkbox" id="L_wmo"     checked> <span>WMO solids</span></div>
+  <div class="layer"><input type="checkbox" id="L_m2"      checked> <span>M2 doodads</span></div>
+
+  <div class="group-label">Layers (post)</div>
+  <div class="layer"><input type="checkbox" id="L_cavity"  checked> <span>Cavity voxels</span></div>
+  <div class="layer"><input type="checkbox" id="L_samples" checked> <span>Sample points</span></div>
+  <div class="layer"><input type="checkbox" id="L_edges"   checked> <span>Edges</span></div>
+  <div class="layer"><input type="checkbox" id="L_supers"  checked> <span>Super-nodes</span></div>
+  <div class="layer"><input type="checkbox" id="L_path"    checked> <span>Path overlay</span></div>
+
+  <div id="status"></div>
+  <div class="meta" id="meta"></div>
+</div>
+<div id="stage"></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three":          "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/":  "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="./viewer.js"></script>
+</body>
+</html>

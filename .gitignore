@@ -1,0 +1,20 @@
+# Build output
+/target/
+**/*.rs.bk
+
+# Generated map artifacts (LARGE: 6+ GB per continent run).
+# These are produced by `nav serve` on the user's own MPQ data
+# and should never be committed or shipped.
+/crates/viz/web/artifacts/
+/crates/viz/web/manifest.json
+
+# User config picked by start-viewer.sh
+.06-3d-nav/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/

@@ -1,0 +1,31 @@
+{
+  "$comment": "Example manifest. Drop this in next to viewer.html as manifest.json.",
+  "$comment2": "Each entry is one map. `pre` and `post` are paths relative to this file.",
+  "$comment3": "Either may be null/missing — the Parse / Generate buttons disable accordingly.",
+  "maps": [
+    {
+      "id":   0,
+      "name": "Azeroth (Eastern Kingdoms)",
+      "pre":  "azeroth_pre.gltf",
+      "post": "azeroth_post.gltf"
+    },
+    {
+      "id":   1,
+      "name": "Kalimdor",
+      "pre":  "kalimdor_pre.gltf",
+      "post": "kalimdor_post.gltf"
+    },
+    {
+      "id":   389,
+      "name": "Ragefire Chasm (Flammenschlund)",
+      "pre":  "ragefirechasm_pre.gltf",
+      "post": null
+    },
+    {
+      "id":   530,
+      "name": "Outland",
+      "pre":  "expansion01_pre.gltf",
+      "post": "expansion01_post.gltf"
+    }
+  ]
+}

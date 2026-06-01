@@ -1,0 +1,11 @@
+[package]
+name = "retopology"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+fxhash.workspace = true
+serde = { workspace = true, features = ["derive"] }
+thiserror.workspace = true
+tracing.workspace = true
+transitions = { path = "../transitions" }

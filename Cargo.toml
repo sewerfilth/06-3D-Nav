@@ -1,0 +1,72 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/mpq",            # Phase 2a: MPQ archive reader (StormLib equivalent)
+    "crates/wow-formats",    # Phase 2b: ADT / WMO / M2 / WDT parsers
+    "crates/world-mesh",     # Phase 2c: merge raw chunks into a unified triangle soup
+    "crates/cavity",         # Phase 3:   boolean-subtract solids → air-cavity surface
+    "crates/sampling",       # Phase 4:   voxel or Poisson-disk sampling of the cavity
+    "crates/transitions",    # Phase 5:   LOS-validated neighbor edges + adjacency hash
+    "crates/retopology",     # Phase 6:   cluster identical-hash nodes → super-nodes
+    "crates/pathing",        # Phase 7:   A* / JPS with altitude + turn cost shaping
+    "crates/mmap-bridge",    # Phase 7b: 2.5D ↔ 3D handoff (takeoff/landing nodes)
+    "crates/landmarks",      # Phase 8b: semantic queries — "closest coastal" etc.
+    "crates/viz",            # Phase 9:  mesh export (OBJ/glTF) + embedded viewer
+    "crates/nav-runtime",    # Phase 8:   streaming region cache for live queries
+    "crates/nav-cli",        # bin:       end-to-end pipeline driver
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["cmangos-custom"]
+license = "MIT OR Apache-2.0"
+repository = "local"
+
+[workspace.dependencies]
+# I/O and binary parsing
+byteorder = "1.5"
+bytes = "1.7"
+memmap2 = "0.9"
+flate2 = "1.0"           # zlib — needed for ADT MCNK alpha + WMO compressed data
+miniz_oxide = "0.7"      # pure-Rust deflate fallback
+
+# Math + geometry
+glam = { version = "0.27", features = ["bytemuck", "serde"] }
+nalgebra = "0.33"
+parry3d = "0.17"         # SAT, BVH, ray casting, mesh intersection
+spade = "2.8"            # constrained Delaunay (for cavity boundary triangulation)
+
+# Boolean / CSG
+# manifold is C++ (mesh boolean ops). For pure Rust we lean on a custom
+# voxel-grid subtract — simpler than mesh booleans and naturally produces
+# the discretization we need anyway. See crates/cavity/README.md.
+
+# Voxel + spatial hashing
+fxhash = "0.2"           # hash-table backbone for adjacency tables
+rstar = "0.12"           # R*-tree for spatial proximity queries during sampling
+
+# Pathfinding
+petgraph = "0.6"
+pathfinding = "4.10"     # A*, IDA*, Yen's k-shortest
+
+# Parallel
+rayon = "1.10"
+
+# CLI + diagnostics
+clap = { version = "4.5", features = ["derive", "env"] }
+anyhow = "1.0"
+thiserror = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+indicatif = "0.17"       # progress bars on the long passes
+
+# Serialization for intermediates
+serde = { version = "1.0", features = ["derive"] }
+bincode = "1.3"
+zstd = "0.13"            # compress intermediate caches between phases
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+debug = 1

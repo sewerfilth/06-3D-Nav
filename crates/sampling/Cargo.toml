@@ -1,0 +1,12 @@
+[package]
+name = "sampling"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+glam.workspace = true
+rstar.workspace = true
+serde = { workspace = true, features = ["derive"] }
+thiserror.workspace = true
+tracing.workspace = true
+cavity = { path = "../cavity" }

@@ -1,0 +1,32 @@
+06-3D-Nav — 3D air-cavity navigation graph generator for WoW TBC.
+
+Copyright (C) 2026 allbrancereal / sewerfilth.
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU Affero General Public License, version 3,
+as published by the Free Software Foundation. See the LICENSE file
+for the full text.
+
+You should have received a copy of the GNU Affero General Public
+License along with this program. If not, see
+<https://www.gnu.org/licenses/agpl-3.0.html>.
+
+  ────────────────────────────────────────────────────────────────────
+  AGPL § 13 — Remote network interaction
+  ────────────────────────────────────────────────────────────────────
+  If you modify this software and run it as part of a network service
+  (a game server, a hosted nav-baker, a multiplayer navigation
+  backend), you MUST make the complete corresponding source of your
+  modified version available to every user who interacts with that
+  service over the network, on the same license. "Hosting it for
+  others" counts.
+
+  Credit:
+    - Original author: allbrancereal / sewerfilth
+    - Website:         https://wow.moeni.xyz
+    - Source:          https://github.com/sewerfilth/06-3D-Nav
+
+  WoW client data (MPQ archives, DBC tables, ADT/WMO/M2 files) is
+  Blizzard's intellectual property and is NOT included or
+  redistributed here. This software only READS that data when YOU
+  supply your own legally-obtained client.

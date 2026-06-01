@@ -1,0 +1,15 @@
+[package]
+name = "transitions"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+glam.workspace = true
+rstar.workspace = true
+fxhash.workspace = true
+rayon.workspace = true
+serde = { workspace = true, features = ["derive"] }
+thiserror.workspace = true
+tracing.workspace = true
+cavity = { path = "../cavity" }
+sampling = { path = "../sampling" }

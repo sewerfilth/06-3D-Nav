@@ -1,0 +1,14 @@
+[package]
+name = "pathing"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+glam.workspace = true
+petgraph.workspace = true
+pathfinding.workspace = true
+serde = { workspace = true, features = ["derive"] }
+thiserror.workspace = true
+tracing.workspace = true
+retopology = { path = "../retopology" }
+transitions = { path = "../transitions" }

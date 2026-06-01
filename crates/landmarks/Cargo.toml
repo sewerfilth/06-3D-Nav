@@ -1,0 +1,13 @@
+[package]
+name = "landmarks"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+glam.workspace = true
+rstar.workspace = true
+fxhash.workspace = true
+bitflags = { version = "2.6", features = ["serde"] }
+serde = { workspace = true, features = ["derive"] }
+thiserror.workspace = true
+tracing.workspace = true
